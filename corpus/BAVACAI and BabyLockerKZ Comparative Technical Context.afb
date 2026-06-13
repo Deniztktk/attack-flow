@@ -1,0 +1,1679 @@
+{
+    "schema": "attack_flow_v2",
+    "theme": "dark_theme",
+    "objects": [
+        {
+            "id": "flow",
+            "instance": "694ab8cd-66b4-4cf4-904c-5b168ef407cd",
+            "properties": [
+                [
+                    "name",
+                    "BAVACAI and BabyLockerKZ — Comparative Technical Context"
+                ],
+                [
+                    "description",
+                    "Comparative attack flow documenting behaviors confirmed through public reverse-engineering and threat-intelligence reporting for BAVACAI and BabyLockerKZ. This flow is kept separate from the BARADAI-specific flow to avoid attributing sibling-variant behaviors to BARADAI without direct evidence."
+                ],
+                [
+                    "author",
+                    [
+                        [
+                            "name",
+                            "Deniz Tektek"
+                        ],
+                        [
+                            "identity_class",
+                            "individual"
+                        ],
+                        [
+                            "contact_information",
+                            "tektekdeniz74@gmail.com"
+                        ]
+                    ]
+                ],
+                [
+                    "scope",
+                    "malware"
+                ],
+                [
+                    "classification",
+                    [
+                        [
+                            "marking",
+                            null
+                        ],
+                        [
+                            "group",
+                            null
+                        ]
+                    ]
+                ],
+                [
+                    "external_references",
+                    [
+                        [
+                            "f95cc1a8d0369940617ba1d759359188",
+                            [
+                                [
+                                    "source_name",
+                                    "RansomLook — BAVACAI Windows Reverse-Engineering Analysis"
+                                ],
+                                [
+                                    "description",
+                                    "Public reverse-engineering report documenting the analyzed BAVACAI Windows sample, including binary structure, cryptographic implementation, registry artefacts, mapped-drive handling, recovery-inhibition behavior, file-footer metadata, and the absence of an embedded exfiltration component. Used only for BAVACAI comparative context and not as direct proof of BARADAI-specific behavior."
+                                ],
+                                [
+                                    "url",
+                                    "https://www.ransomlook.io/group/bavacai/analysis/windows.pdf"
+                                ]
+                            ]
+                        ],
+                        [
+                            "092ba8e06b9881f902dbbde817725289",
+                            [
+                                [
+                                    "source_name",
+                                    "Cisco Talos — Threat Actor Believed to Be Spreading New MedusaLocker Variant Since 2022"
+                                ],
+                                [
+                                    "description",
+                                    "Cisco Talos threat-intelligence report documenting BabyLockerKZ and PaidMemes-related findings, including registry artefacts, persistence behavior, PDB-path indicators, and differences from earlier MedusaLocker variants. Used only for BabyLockerKZ comparative context and not as direct proof of BARADAI-specific behavior."
+                                ],
+                                [
+                                    "url",
+                                    "https://blog.talosintelligence.com/threat-actor-believed-to-be-spreading-new-medusalocker-variant-since-2022/"
+                                ]
+                            ]
+                        ]
+                    ]
+                ],
+                [
+                    "created",
+                    {
+                        "time": "2026-06-13T10:44:21.586+03:00",
+                        "zone": "Europe/Istanbul"
+                    }
+                ]
+            ],
+            "objects": [
+                "6d460a6e-2000-4c65-93fa-0740e27ddf6c",
+                "bfb33f06-d0fb-4642-9cc2-df06bd36e861",
+                "d54addf7-88dc-476e-a58e-8577d7f2e0b7",
+                "42401f78-c1c3-42e5-836e-f2d5e5b3b105",
+                "510cbcbc-f58a-4a2e-bd58-c306aeb7096f",
+                "1042e361-d7ff-42da-b26e-75bf73e66453",
+                "5836d7ac-5fe1-4e15-a1eb-680bf757d32a",
+                "5f1a0ac5-4432-409f-8ba0-3e3bc9bc7bc1",
+                "fb897650-ea8b-4d34-96aa-a019ad826eb3",
+                "f0591377-b0e0-478d-8fc7-919a05e29b9e",
+                "42a69e61-2ecb-4e29-8ca5-decce91e4ce6",
+                "241ad8c4-1ba5-4210-9b02-48bb14e1d9bb",
+                "d0a65ee5-0df5-478b-aee1-3eff801268bc",
+                "71bde1e6-9f11-4991-b7dd-2a202bc0a9db",
+                "35b1919a-1a4c-4243-bc52-b019753de917",
+                "47e94d56-168c-4c71-be42-55b2219b5d44",
+                "87851314-8f87-4691-87cb-505928279790",
+                "bb5a732a-d1b6-4f04-ae60-a64537e0a860",
+                "31612470-d6c2-41ea-ba63-ac24505adb28",
+                "04e90663-8cc4-433c-9554-d0f56f47f2fb",
+                "1fafb9ea-5769-43dd-b00e-69864f55c15b"
+            ]
+        },
+        {
+            "id": "dynamic_line",
+            "instance": "6d460a6e-2000-4c65-93fa-0740e27ddf6c",
+            "source": "5f8ee9a7-91d6-4bec-85a7-164238203162",
+            "target": "2cba51a7-a01c-44cd-a2a0-0e330f40f7af",
+            "handles": [
+                "cbacdc76-a1b1-4e01-8736-51373cf2b9b5"
+            ]
+        },
+        {
+            "id": "generic_latch",
+            "instance": "5f8ee9a7-91d6-4bec-85a7-164238203162"
+        },
+        {
+            "id": "generic_latch",
+            "instance": "2cba51a7-a01c-44cd-a2a0-0e330f40f7af"
+        },
+        {
+            "id": "generic_handle",
+            "instance": "cbacdc76-a1b1-4e01-8736-51373cf2b9b5"
+        },
+        {
+            "id": "dynamic_line",
+            "instance": "bfb33f06-d0fb-4642-9cc2-df06bd36e861",
+            "source": "306a5425-ecf4-4791-aefa-26662617055a",
+            "target": "a8fc30e7-aaaf-4042-938e-396338c10244",
+            "handles": [
+                "0442e294-9164-49e0-916d-65a98bffb316"
+            ]
+        },
+        {
+            "id": "generic_latch",
+            "instance": "306a5425-ecf4-4791-aefa-26662617055a"
+        },
+        {
+            "id": "generic_latch",
+            "instance": "a8fc30e7-aaaf-4042-938e-396338c10244"
+        },
+        {
+            "id": "generic_handle",
+            "instance": "0442e294-9164-49e0-916d-65a98bffb316"
+        },
+        {
+            "id": "dynamic_line",
+            "instance": "d54addf7-88dc-476e-a58e-8577d7f2e0b7",
+            "source": "fc9cbc5d-67e9-4edc-8bd2-9b5f413cc392",
+            "target": "49109460-a008-4f68-b09d-2c8d25fd90fc",
+            "handles": [
+                "01e3d309-bbb5-4349-a446-600915b97217"
+            ]
+        },
+        {
+            "id": "generic_latch",
+            "instance": "fc9cbc5d-67e9-4edc-8bd2-9b5f413cc392"
+        },
+        {
+            "id": "generic_latch",
+            "instance": "49109460-a008-4f68-b09d-2c8d25fd90fc"
+        },
+        {
+            "id": "generic_handle",
+            "instance": "01e3d309-bbb5-4349-a446-600915b97217"
+        },
+        {
+            "id": "dynamic_line",
+            "instance": "42401f78-c1c3-42e5-836e-f2d5e5b3b105",
+            "source": "e9105b0b-f837-49c5-96cf-94d2410433c0",
+            "target": "2de886f3-a13d-4dd5-b934-2449c514a17b",
+            "handles": [
+                "631de55c-4245-4302-9a7e-5fc96f2dc20f"
+            ]
+        },
+        {
+            "id": "generic_latch",
+            "instance": "e9105b0b-f837-49c5-96cf-94d2410433c0"
+        },
+        {
+            "id": "generic_latch",
+            "instance": "2de886f3-a13d-4dd5-b934-2449c514a17b"
+        },
+        {
+            "id": "generic_handle",
+            "instance": "631de55c-4245-4302-9a7e-5fc96f2dc20f"
+        },
+        {
+            "id": "dynamic_line",
+            "instance": "510cbcbc-f58a-4a2e-bd58-c306aeb7096f",
+            "source": "e6d939eb-314e-4226-99ab-f02c8510e7fa",
+            "target": "1a3d4ea9-c2b7-42ea-af2b-9706fd9357ba",
+            "handles": [
+                "efde33db-08cc-4904-8486-1ceb7c7a8745"
+            ]
+        },
+        {
+            "id": "generic_latch",
+            "instance": "1a3d4ea9-c2b7-42ea-af2b-9706fd9357ba"
+        },
+        {
+            "id": "generic_latch",
+            "instance": "e6d939eb-314e-4226-99ab-f02c8510e7fa"
+        },
+        {
+            "id": "generic_handle",
+            "instance": "efde33db-08cc-4904-8486-1ceb7c7a8745"
+        },
+        {
+            "id": "dynamic_line",
+            "instance": "1042e361-d7ff-42da-b26e-75bf73e66453",
+            "source": "b7b297ed-9489-4414-8243-f0f6edfdcdbb",
+            "target": "9146110f-aa47-4fb4-ba86-0c1b52fa6f4d",
+            "handles": [
+                "11773b0e-d6b6-4967-b390-5811bd9a5e0d"
+            ]
+        },
+        {
+            "id": "generic_latch",
+            "instance": "b7b297ed-9489-4414-8243-f0f6edfdcdbb"
+        },
+        {
+            "id": "generic_latch",
+            "instance": "9146110f-aa47-4fb4-ba86-0c1b52fa6f4d"
+        },
+        {
+            "id": "generic_handle",
+            "instance": "11773b0e-d6b6-4967-b390-5811bd9a5e0d"
+        },
+        {
+            "id": "dynamic_line",
+            "instance": "5836d7ac-5fe1-4e15-a1eb-680bf757d32a",
+            "source": "cd29ad9d-6e95-42c7-8cb8-6741cc3cca87",
+            "target": "367a0118-5ee6-4fdc-9680-327d204ae992",
+            "handles": [
+                "5ef07513-f85e-41dd-ae7f-a513c2e33457"
+            ]
+        },
+        {
+            "id": "generic_latch",
+            "instance": "cd29ad9d-6e95-42c7-8cb8-6741cc3cca87"
+        },
+        {
+            "id": "generic_latch",
+            "instance": "367a0118-5ee6-4fdc-9680-327d204ae992"
+        },
+        {
+            "id": "generic_handle",
+            "instance": "5ef07513-f85e-41dd-ae7f-a513c2e33457"
+        },
+        {
+            "id": "dynamic_line",
+            "instance": "5f1a0ac5-4432-409f-8ba0-3e3bc9bc7bc1",
+            "source": "01508e0f-79fc-4e9c-8edd-6d2410495463",
+            "target": "68fb2da6-ee1a-4325-8ecf-9c5b215dad3d",
+            "handles": [
+                "310c983c-ab8b-4dd4-93ab-2c79b50dc49f"
+            ]
+        },
+        {
+            "id": "generic_latch",
+            "instance": "01508e0f-79fc-4e9c-8edd-6d2410495463"
+        },
+        {
+            "id": "generic_latch",
+            "instance": "68fb2da6-ee1a-4325-8ecf-9c5b215dad3d"
+        },
+        {
+            "id": "generic_handle",
+            "instance": "310c983c-ab8b-4dd4-93ab-2c79b50dc49f"
+        },
+        {
+            "id": "dynamic_line",
+            "instance": "fb897650-ea8b-4d34-96aa-a019ad826eb3",
+            "source": "59e1c5a4-38e4-4df8-90c0-7ad4ef7c847c",
+            "target": "23dd361f-03fe-4814-b3f4-b589ee5112ef",
+            "handles": [
+                "47b82fb2-b6b1-4b19-bf6d-b454329e41a6"
+            ]
+        },
+        {
+            "id": "generic_latch",
+            "instance": "59e1c5a4-38e4-4df8-90c0-7ad4ef7c847c"
+        },
+        {
+            "id": "generic_latch",
+            "instance": "23dd361f-03fe-4814-b3f4-b589ee5112ef"
+        },
+        {
+            "id": "generic_handle",
+            "instance": "47b82fb2-b6b1-4b19-bf6d-b454329e41a6"
+        },
+        {
+            "id": "dynamic_line",
+            "instance": "f0591377-b0e0-478d-8fc7-919a05e29b9e",
+            "source": "cde666f3-bda1-478d-8264-923e1bcc9071",
+            "target": "0d502405-b84f-43c0-8046-8eade2056a9c",
+            "handles": [
+                "c5f4ca89-01fd-4ffc-ac25-99470e5adc67"
+            ]
+        },
+        {
+            "id": "generic_latch",
+            "instance": "cde666f3-bda1-478d-8264-923e1bcc9071"
+        },
+        {
+            "id": "generic_latch",
+            "instance": "0d502405-b84f-43c0-8046-8eade2056a9c"
+        },
+        {
+            "id": "generic_handle",
+            "instance": "c5f4ca89-01fd-4ffc-ac25-99470e5adc67"
+        },
+        {
+            "id": "action",
+            "instance": "42a69e61-2ecb-4e29-8ca5-decce91e4ce6",
+            "properties": [
+                [
+                    "name",
+                    "Loads and decrypts the embedded SETTINGS configuration"
+                ],
+                [
+                    "ttp",
+                    [
+                        [
+                            "tactic",
+                            "TA0005"
+                        ],
+                        [
+                            "technique",
+                            "T1027.013"
+                        ]
+                    ]
+                ],
+                [
+                    "description",
+                    "The analyzed BAVACAI Windows sample loads an embedded SETTINGS resource and decrypts the configuration before continuing execution. This action is confirmed only for the analyzed BAVACAI sample and is included as sibling-variant context. It must not be treated as direct evidence of BARADAI behavior."
+                ],
+                [
+                    "confidence",
+                    "very-probable"
+                ],
+                [
+                    "execution_start",
+                    null
+                ],
+                [
+                    "execution_end",
+                    null
+                ]
+            ],
+            "anchors": {
+                "0": "7d442fdd-c89b-4c12-9c8e-148c37358deb",
+                "30": "c49446ec-5b92-4170-b57c-102a3d0a8ffb",
+                "60": "30bc8b73-1ce0-48c2-b306-e5909c33d250",
+                "90": "95f1b904-a4c3-4c90-8948-a04c9d91f964",
+                "120": "3ea66772-280c-4cbc-bc96-3fe2b71080e7",
+                "150": "f542f00c-beb6-409a-8ba0-588d4bffffee",
+                "180": "32675520-f2e9-4a25-b012-dc18e0d7cae3",
+                "210": "3596654b-c56a-4ef3-baaa-c06d441fc807",
+                "240": "c0fa2744-febf-409e-b3b4-0792c92ffcca",
+                "270": "b3d2eb43-7e27-424a-8b19-0171e77b066b",
+                "300": "66e1035a-5379-427f-a1e6-8167b6bc6836",
+                "330": "179109de-3c28-43a9-996c-aa0d0d6f3171"
+            }
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "7d442fdd-c89b-4c12-9c8e-148c37358deb",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "c49446ec-5b92-4170-b57c-102a3d0a8ffb",
+            "latches": [
+                "5f8ee9a7-91d6-4bec-85a7-164238203162"
+            ]
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "30bc8b73-1ce0-48c2-b306-e5909c33d250",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "95f1b904-a4c3-4c90-8948-a04c9d91f964",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "3ea66772-280c-4cbc-bc96-3fe2b71080e7",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "f542f00c-beb6-409a-8ba0-588d4bffffee",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "32675520-f2e9-4a25-b012-dc18e0d7cae3",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "3596654b-c56a-4ef3-baaa-c06d441fc807",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "c0fa2744-febf-409e-b3b4-0792c92ffcca",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "b3d2eb43-7e27-424a-8b19-0171e77b066b",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "66e1035a-5379-427f-a1e6-8167b6bc6836",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "179109de-3c28-43a9-996c-aa0d0d6f3171",
+            "latches": []
+        },
+        {
+            "id": "action",
+            "instance": "241ad8c4-1ba5-4210-9b02-48bb14e1d9bb",
+            "properties": [
+                [
+                    "name",
+                    "Loads or generates a victim-specific RSA-2048 key pair"
+                ],
+                [
+                    "ttp",
+                    [
+                        [
+                            "tactic",
+                            null
+                        ],
+                        [
+                            "technique",
+                            null
+                        ]
+                    ]
+                ],
+                [
+                    "description",
+                    "The analyzed BAVACAI Windows sample attempts to load an existing victim-specific RSA-2048 key pair or generates a fresh key pair when required. This action is confirmed only for the analyzed BAVACAI sample and is included as sibling-variant context. It must not be treated as direct evidence of BARADAI behavior."
+                ],
+                [
+                    "confidence",
+                    "very-probable"
+                ],
+                [
+                    "execution_start",
+                    null
+                ],
+                [
+                    "execution_end",
+                    null
+                ]
+            ],
+            "anchors": {
+                "0": "f2541f11-639b-4e9a-8834-48f01d315bdf",
+                "30": "a2abb56a-077f-4ac2-80fb-3c852d2ce4bd",
+                "60": "471918cb-ed68-4d2e-8043-69fd3a36f554",
+                "90": "6e96f6b7-d6d1-4fbf-a01f-764c4368460f",
+                "120": "dcc7a415-83e8-4f0e-92e3-219bcad83ee6",
+                "150": "b500419e-b5fe-46c3-9025-a5fdf306d8b8",
+                "180": "a50f5074-2302-4c80-a16f-db2af09660fe",
+                "210": "2385ff1d-2d0c-4ad9-be04-130cdd0c46c8",
+                "240": "64ccccbd-ea78-4202-8c97-102de0632f4b",
+                "270": "14e6a1a7-0b91-45a2-81fe-75ac8a2ff5c0",
+                "300": "613b2f54-2503-4aa2-9994-2867c0ce3dca",
+                "330": "d7a5738e-9c6b-435e-a42e-33ee0ca25322"
+            }
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "f2541f11-639b-4e9a-8834-48f01d315bdf",
+            "latches": [
+                "306a5425-ecf4-4791-aefa-26662617055a"
+            ]
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "a2abb56a-077f-4ac2-80fb-3c852d2ce4bd",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "471918cb-ed68-4d2e-8043-69fd3a36f554",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "6e96f6b7-d6d1-4fbf-a01f-764c4368460f",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "dcc7a415-83e8-4f0e-92e3-219bcad83ee6",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "b500419e-b5fe-46c3-9025-a5fdf306d8b8",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "a50f5074-2302-4c80-a16f-db2af09660fe",
+            "latches": [
+                "2cba51a7-a01c-44cd-a2a0-0e330f40f7af"
+            ]
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "2385ff1d-2d0c-4ad9-be04-130cdd0c46c8",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "64ccccbd-ea78-4202-8c97-102de0632f4b",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "14e6a1a7-0b91-45a2-81fe-75ac8a2ff5c0",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "613b2f54-2503-4aa2-9994-2867c0ce3dca",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "d7a5738e-9c6b-435e-a42e-33ee0ca25322",
+            "latches": []
+        },
+        {
+            "id": "action",
+            "instance": "d0a65ee5-0df5-478b-aee1-3eff801268bc",
+            "properties": [
+                [
+                    "name",
+                    "Stores victim key material under HKLM\\SOFTWARE\\PAIDMEMES"
+                ],
+                [
+                    "ttp",
+                    [
+                        [
+                            "tactic",
+                            "TA0003"
+                        ],
+                        [
+                            "technique",
+                            "T1112"
+                        ]
+                    ]
+                ],
+                [
+                    "description",
+                    "The analyzed BAVACAI Windows sample creates the HKLM\\SOFTWARE\\PAIDMEMES registry key and writes PUBLIC and PRIVATE values containing victim-specific key material. This action is confirmed only for the analyzed BAVACAI sample and is included as sibling-variant context. It must not be treated as direct evidence of BARADAI behavior."
+                ],
+                [
+                    "confidence",
+                    "very-probable"
+                ],
+                [
+                    "execution_start",
+                    null
+                ],
+                [
+                    "execution_end",
+                    null
+                ]
+            ],
+            "anchors": {
+                "0": "6e3503cb-9431-403a-927e-1737c57d7bd2",
+                "30": "61ab115b-99fb-495f-9d6f-f5689e9487d6",
+                "60": "b21ab1a8-20c2-4f4a-8a3e-7ca9321ec132",
+                "90": "968901a0-ab9b-421c-8c54-e76d267eadca",
+                "120": "ef4f74b3-8ac5-4450-aa56-dafb176fdc99",
+                "150": "66cdbb94-e760-49f4-b3ec-0122e8f4c936",
+                "180": "0ef97ca3-eb0a-4a4d-a762-a005506e9af5",
+                "210": "e17f4175-eaee-400c-9616-f264fbee2378",
+                "240": "49539662-cb96-4f96-b06c-2c980dc60b48",
+                "270": "ef2584c0-1861-404b-ae47-a0d4c9613710",
+                "300": "3fd6b1aa-8df4-446c-962a-acc407cee903",
+                "330": "f419be9c-77d1-4598-8455-0878c9c76416"
+            }
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "6e3503cb-9431-403a-927e-1737c57d7bd2",
+            "latches": [
+                "fc9cbc5d-67e9-4edc-8bd2-9b5f413cc392"
+            ]
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "61ab115b-99fb-495f-9d6f-f5689e9487d6",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "b21ab1a8-20c2-4f4a-8a3e-7ca9321ec132",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "968901a0-ab9b-421c-8c54-e76d267eadca",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "ef4f74b3-8ac5-4450-aa56-dafb176fdc99",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "66cdbb94-e760-49f4-b3ec-0122e8f4c936",
+            "latches": [
+                "a8fc30e7-aaaf-4042-938e-396338c10244"
+            ]
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "0ef97ca3-eb0a-4a4d-a762-a005506e9af5",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "e17f4175-eaee-400c-9616-f264fbee2378",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "49539662-cb96-4f96-b06c-2c980dc60b48",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "ef2584c0-1861-404b-ae47-a0d4c9613710",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "3fd6b1aa-8df4-446c-962a-acc407cee903",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "f419be9c-77d1-4598-8455-0878c9c76416",
+            "latches": []
+        },
+        {
+            "id": "action",
+            "instance": "71bde1e6-9f11-4991-b7dd-2a202bc0a9db",
+            "properties": [
+                [
+                    "name",
+                    "Queries external IP through api.ipify.org"
+                ],
+                [
+                    "ttp",
+                    [
+                        [
+                            "tactic",
+                            "TA0007"
+                        ],
+                        [
+                            "technique",
+                            "T1016.001"
+                        ]
+                    ]
+                ],
+                [
+                    "description",
+                    "The analyzed BAVACAI Windows sample queries api.ipify.org to obtain the victim system's external IP address while building a victim-specific identifier. This request is confirmed only for the analyzed BAVACAI sample. It is an Internet-connection and victim-fingerprinting step, not evidence of a command-and-control callback or data-exfiltration channel. It must not be treated as direct evidence of BARADAI behavior."
+                ],
+                [
+                    "confidence",
+                    "very-probable"
+                ],
+                [
+                    "execution_start",
+                    null
+                ],
+                [
+                    "execution_end",
+                    null
+                ]
+            ],
+            "anchors": {
+                "0": "27c35764-0dd6-4d8a-b134-eaa503aab225",
+                "30": "8b44e879-425e-4d89-a09a-24584748ca65",
+                "60": "fd20d48f-007c-408c-87e4-2c81aa55f5c4",
+                "90": "cfe7fc3f-b31f-4b3a-86c2-97bc71d61f29",
+                "120": "700b46e2-8631-4744-a4b2-e75f5db58754",
+                "150": "2d7463de-90a5-4b28-a2b2-bc05afa68078",
+                "180": "6abc2b35-3102-4dfa-8bdd-6f72fb0456e0",
+                "210": "8012a51a-18a3-42f5-a47d-a06e2b0a9213",
+                "240": "e50d2963-6c8b-4d19-9289-5958cfbd5f22",
+                "270": "9cce26f4-f890-457b-842a-1683d14313a2",
+                "300": "42d2eb55-7885-49e4-9728-b7f5fb6c766b",
+                "330": "481f7779-4942-4105-b28e-a7b4dd2872d6"
+            }
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "27c35764-0dd6-4d8a-b134-eaa503aab225",
+            "latches": [
+                "cde666f3-bda1-478d-8264-923e1bcc9071"
+            ]
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "8b44e879-425e-4d89-a09a-24584748ca65",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "fd20d48f-007c-408c-87e4-2c81aa55f5c4",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "cfe7fc3f-b31f-4b3a-86c2-97bc71d61f29",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "700b46e2-8631-4744-a4b2-e75f5db58754",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "2d7463de-90a5-4b28-a2b2-bc05afa68078",
+            "latches": [
+                "49109460-a008-4f68-b09d-2c8d25fd90fc"
+            ]
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "6abc2b35-3102-4dfa-8bdd-6f72fb0456e0",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "8012a51a-18a3-42f5-a47d-a06e2b0a9213",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "e50d2963-6c8b-4d19-9289-5958cfbd5f22",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "9cce26f4-f890-457b-842a-1683d14313a2",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "42d2eb55-7885-49e4-9728-b7f5fb6c766b",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "481f7779-4942-4105-b28e-a7b4dd2872d6",
+            "latches": []
+        },
+        {
+            "id": "action",
+            "instance": "35b1919a-1a4c-4243-bc52-b019753de917",
+            "properties": [
+                [
+                    "name",
+                    "Enumerates mapped network drives"
+                ],
+                [
+                    "ttp",
+                    [
+                        [
+                            "tactic",
+                            "TA0007"
+                        ],
+                        [
+                            "technique",
+                            "T1135"
+                        ]
+                    ]
+                ],
+                [
+                    "description",
+                    "The analyzed BAVACAI Windows sample uses WNetGetConnectionW in -network mode to enumerate mapped network drives. This action is confirmed only for the analyzed BAVACAI sample and is included as sibling-variant context. It must not be treated as direct evidence of BARADAI behavior."
+                ],
+                [
+                    "confidence",
+                    "very-probable"
+                ],
+                [
+                    "execution_start",
+                    null
+                ],
+                [
+                    "execution_end",
+                    null
+                ]
+            ],
+            "anchors": {
+                "0": "38bcdfdb-9504-4956-9414-74d3083bfa66",
+                "30": "9edab1ef-981a-4f79-b3e8-1decbfa4d4c9",
+                "60": "05a72cf5-ec35-4d12-9548-bb5c9f9392ee",
+                "90": "7af0053d-7dd7-41d7-8ece-1ff6630d7ece",
+                "120": "df3c3970-8dc9-44c0-9e7d-bab071c471a8",
+                "150": "48ef17de-b571-4124-8323-f4642fd8d722",
+                "180": "5f2f058c-b363-45d1-9e2e-398a56e70788",
+                "210": "372018be-1277-4c4e-8156-797e59af21a9",
+                "240": "260a4e23-8d5a-474c-a4b2-f8cbb24fad78",
+                "270": "a74467f6-87e6-4711-9929-cc7c972ac677",
+                "300": "560fe742-b737-4303-ad3f-c80458d7505f",
+                "330": "2eb5bf16-0b9d-414f-bde4-fc7172bf30b7"
+            }
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "38bcdfdb-9504-4956-9414-74d3083bfa66",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "9edab1ef-981a-4f79-b3e8-1decbfa4d4c9",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "05a72cf5-ec35-4d12-9548-bb5c9f9392ee",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "7af0053d-7dd7-41d7-8ece-1ff6630d7ece",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "df3c3970-8dc9-44c0-9e7d-bab071c471a8",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "48ef17de-b571-4124-8323-f4642fd8d722",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "5f2f058c-b363-45d1-9e2e-398a56e70788",
+            "latches": [
+                "0d502405-b84f-43c0-8046-8eade2056a9c"
+            ]
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "372018be-1277-4c4e-8156-797e59af21a9",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "260a4e23-8d5a-474c-a4b2-f8cbb24fad78",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "a74467f6-87e6-4711-9929-cc7c972ac677",
+            "latches": [
+                "cd29ad9d-6e95-42c7-8cb8-6741cc3cca87"
+            ]
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "560fe742-b737-4303-ad3f-c80458d7505f",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "2eb5bf16-0b9d-414f-bde4-fc7172bf30b7",
+            "latches": []
+        },
+        {
+            "id": "action",
+            "instance": "47e94d56-168c-4c71-be42-55b2219b5d44",
+            "properties": [
+                [
+                    "name",
+                    "Spawns a -network sibling process with a spoofed explorer.exe parent"
+                ],
+                [
+                    "ttp",
+                    [
+                        [
+                            "tactic",
+                            "TA0005"
+                        ],
+                        [
+                            "technique",
+                            "T1134.004"
+                        ]
+                    ]
+                ],
+                [
+                    "description",
+                    "The analyzed BAVACAI Windows sample relaunches a sibling process with the -network and -skip_misc arguments and assigns explorer.exe as the apparent parent process. The sibling process is used for network-drive handling. This action is confirmed only for the analyzed BAVACAI sample and is included as sibling-variant context. The available evidence supports parent-process lineage spoofing; it does not independently establish privilege escalation and must not be treated as direct evidence of BARADAI behavior.\n"
+                ],
+                [
+                    "confidence",
+                    "very-probable"
+                ],
+                [
+                    "execution_start",
+                    null
+                ],
+                [
+                    "execution_end",
+                    null
+                ]
+            ],
+            "anchors": {
+                "0": "aab68b6a-6d72-4aa0-8100-ce8e76ddb23f",
+                "30": "24d10cd5-eacf-4e3d-8a2b-c310b595dd4d",
+                "60": "0269a54b-6376-459c-be18-34dcfc1070ed",
+                "90": "4b2aeae9-c99d-4fc0-ba03-c8cac7e87cdf",
+                "120": "649ba5ea-e5de-4dc6-b8d7-729aac96d98f",
+                "150": "49a0ed09-06f6-487f-baf8-4ffd6858fe44",
+                "180": "f59fe338-332a-48ad-8445-88195a4c1fb7",
+                "210": "9a7864c3-5d95-4bf0-8b95-e27a94484f9f",
+                "240": "07bfe179-16bb-436a-a98e-8ec48f68d6ae",
+                "270": "948f5a63-1880-4de3-a72d-6a4709e9c4d2",
+                "300": "ac587baf-86ca-43e1-b664-47e78478a1fc",
+                "330": "1df42d47-d609-4ffb-a5c1-cce63150f642"
+            }
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "aab68b6a-6d72-4aa0-8100-ce8e76ddb23f",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "24d10cd5-eacf-4e3d-8a2b-c310b595dd4d",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "0269a54b-6376-459c-be18-34dcfc1070ed",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "4b2aeae9-c99d-4fc0-ba03-c8cac7e87cdf",
+            "latches": [
+                "367a0118-5ee6-4fdc-9680-327d204ae992"
+            ]
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "649ba5ea-e5de-4dc6-b8d7-729aac96d98f",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "49a0ed09-06f6-487f-baf8-4ffd6858fe44",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "f59fe338-332a-48ad-8445-88195a4c1fb7",
+            "latches": [
+                "01508e0f-79fc-4e9c-8edd-6d2410495463"
+            ]
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "9a7864c3-5d95-4bf0-8b95-e27a94484f9f",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "07bfe179-16bb-436a-a98e-8ec48f68d6ae",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "948f5a63-1880-4de3-a72d-6a4709e9c4d2",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "ac587baf-86ca-43e1-b664-47e78478a1fc",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "1df42d47-d609-4ffb-a5c1-cce63150f642",
+            "latches": []
+        },
+        {
+            "id": "action",
+            "instance": "87851314-8f87-4691-87cb-505928279790",
+            "properties": [
+                [
+                    "name",
+                    "Stops selected services before encryption"
+                ],
+                [
+                    "ttp",
+                    [
+                        [
+                            "tactic",
+                            "TA0040"
+                        ],
+                        [
+                            "technique",
+                            "T1489"
+                        ]
+                    ]
+                ],
+                [
+                    "description",
+                    "The analyzed BAVACAI Windows sample attempts to stop selected services before file encryption. This behavior can increase the impact of encryption by making application data stores available for modification. This action is confirmed only for the analyzed BAVACAI sample and must not be treated as direct evidence of BARADAI behavior."
+                ],
+                [
+                    "confidence",
+                    "very-probable"
+                ],
+                [
+                    "execution_start",
+                    null
+                ],
+                [
+                    "execution_end",
+                    null
+                ]
+            ],
+            "anchors": {
+                "0": "b46161e3-d44a-43bb-8a7d-2656180f4797",
+                "30": "54d61564-3605-406b-b9b8-1cf6c5b4127e",
+                "60": "65fd1f97-99de-4b5f-ad99-f98191344e2b",
+                "90": "ab8fd1f3-0e05-4cf1-8615-966a2a63c765",
+                "120": "c1d3ee3e-e843-46b2-83cb-b040a11fc1c8",
+                "150": "264b2776-e8f6-4cf4-95b2-a3531ffb78a3",
+                "180": "a5b42f1f-6b01-4ef5-b76e-7c925da1ecf0",
+                "210": "f7533aea-151a-4dfa-8665-bc2a2323cda6",
+                "240": "1a109794-d971-42a4-a455-b1ab260f919a",
+                "270": "93ffcf27-e631-407d-9350-3b55b65329f1",
+                "300": "a7edd5ca-9742-472b-ae94-1f60ad3a52ee",
+                "330": "ab195b95-e034-40b9-9fd4-67b89e3ae510"
+            }
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "b46161e3-d44a-43bb-8a7d-2656180f4797",
+            "latches": [
+                "68fb2da6-ee1a-4325-8ecf-9c5b215dad3d"
+            ]
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "54d61564-3605-406b-b9b8-1cf6c5b4127e",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "65fd1f97-99de-4b5f-ad99-f98191344e2b",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "ab8fd1f3-0e05-4cf1-8615-966a2a63c765",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "c1d3ee3e-e843-46b2-83cb-b040a11fc1c8",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "264b2776-e8f6-4cf4-95b2-a3531ffb78a3",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "a5b42f1f-6b01-4ef5-b76e-7c925da1ecf0",
+            "latches": [
+                "e9105b0b-f837-49c5-96cf-94d2410433c0"
+            ]
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "f7533aea-151a-4dfa-8665-bc2a2323cda6",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "1a109794-d971-42a4-a455-b1ab260f919a",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "93ffcf27-e631-407d-9350-3b55b65329f1",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "a7edd5ca-9742-472b-ae94-1f60ad3a52ee",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "ab195b95-e034-40b9-9fd4-67b89e3ae510",
+            "latches": []
+        },
+        {
+            "id": "action",
+            "instance": "bb5a732a-d1b6-4f04-ae60-a64537e0a860",
+            "properties": [
+                [
+                    "name",
+                    "Attempts to inhibit system recovery"
+                ],
+                [
+                    "ttp",
+                    [
+                        [
+                            "tactic",
+                            "TA0040"
+                        ],
+                        [
+                            "technique",
+                            "T1490"
+                        ]
+                    ]
+                ],
+                [
+                    "description",
+                    "The analyzed BAVACAI Windows sample attempts to impair recovery mechanisms before encryption. This action records the observed recovery-inhibition attempt. Some individual operations may fail because of implementation errors. This behavior is confirmed only for the analyzed BAVACAI sample and must not be treated as direct evidence of BARADAI behavior."
+                ],
+                [
+                    "confidence",
+                    "very-probable"
+                ],
+                [
+                    "execution_start",
+                    null
+                ],
+                [
+                    "execution_end",
+                    null
+                ]
+            ],
+            "anchors": {
+                "0": "382f1228-643d-454d-b9b6-1495451b23e8",
+                "30": "d90d4bea-637f-4220-83b6-74bf3a70aa15",
+                "60": "abce272f-42e4-492f-a94f-e47f01a27af5",
+                "90": "79096685-483f-46db-bc46-cf9a160ee234",
+                "120": "2130d637-4b44-456e-9d5d-6c1306e8e210",
+                "150": "2ac11ed5-ed37-4155-b9e7-70694d5afb03",
+                "180": "c43b70b7-429a-49eb-a637-990f45b4d0d9",
+                "210": "9cf8d014-289f-4795-8729-b9789528554e",
+                "240": "231d6e31-9be8-475f-b97b-9bcd8a0a8504",
+                "270": "a153111c-ec8e-4a2f-949f-12f06b0ede7d",
+                "300": "a7e8c60f-fed0-4003-aec9-2199704e8eec",
+                "330": "6cc7375c-a6d2-4b4f-835e-92ac0b224adc"
+            }
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "382f1228-643d-454d-b9b6-1495451b23e8",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "d90d4bea-637f-4220-83b6-74bf3a70aa15",
+            "latches": [
+                "2de886f3-a13d-4dd5-b934-2449c514a17b"
+            ]
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "abce272f-42e4-492f-a94f-e47f01a27af5",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "79096685-483f-46db-bc46-cf9a160ee234",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "2130d637-4b44-456e-9d5d-6c1306e8e210",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "2ac11ed5-ed37-4155-b9e7-70694d5afb03",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "c43b70b7-429a-49eb-a637-990f45b4d0d9",
+            "latches": [
+                "59e1c5a4-38e4-4df8-90c0-7ad4ef7c847c"
+            ]
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "9cf8d014-289f-4795-8729-b9789528554e",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "231d6e31-9be8-475f-b97b-9bcd8a0a8504",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "a153111c-ec8e-4a2f-949f-12f06b0ede7d",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "a7e8c60f-fed0-4003-aec9-2199704e8eec",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "6cc7375c-a6d2-4b4f-835e-92ac0b224adc",
+            "latches": []
+        },
+        {
+            "id": "action",
+            "instance": "31612470-d6c2-41ea-ba63-ac24505adb28",
+            "properties": [
+                [
+                    "name",
+                    "Encrypts files using per-file key material"
+                ],
+                [
+                    "ttp",
+                    [
+                        [
+                            "tactic",
+                            "TA0040"
+                        ],
+                        [
+                            "technique",
+                            "T1486"
+                        ]
+                    ]
+                ],
+                [
+                    "description",
+                    "The analyzed BAVACAI Windows sample encrypts targeted files using per-file key material. Public reverse-engineering reporting identifies a custom ChaCha20-based implementation in the analyzed BAVACAI sample. This action is included only as sibling-variant context and must not be treated as direct evidence of BARADAI cryptographic behavior."
+                ],
+                [
+                    "confidence",
+                    "very-probable"
+                ],
+                [
+                    "execution_start",
+                    null
+                ],
+                [
+                    "execution_end",
+                    null
+                ]
+            ],
+            "anchors": {
+                "0": "39d829a9-164c-4d74-a37b-65c97071fbbf",
+                "30": "441b04f2-3606-4d58-8781-8477245bffed",
+                "60": "dbd3b994-5a27-42b8-9212-e7fe23fdfb83",
+                "90": "6e4dc0cd-ec31-4406-8762-dcd962b8e664",
+                "120": "332f0a6f-bed8-4eac-a888-0de3e8aee6d5",
+                "150": "97db7a13-9444-4533-8d7b-468c0205d290",
+                "180": "cfea7244-5f34-47a3-aa5f-c83e6ab6686d",
+                "210": "dca232f6-b371-4847-abf6-30f65afa9fff",
+                "240": "4ec37ca5-14a5-4812-93a1-149df3baed37",
+                "270": "4b9310fc-c196-44ee-8faf-eb44d3a8d2d3",
+                "300": "25a00295-5aaa-4315-82e3-a1f474767802",
+                "330": "6d9c1301-fa3b-4de5-8c90-4b7fcf01e76f"
+            }
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "39d829a9-164c-4d74-a37b-65c97071fbbf",
+            "latches": [
+                "23dd361f-03fe-4814-b3f4-b589ee5112ef"
+            ]
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "441b04f2-3606-4d58-8781-8477245bffed",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "dbd3b994-5a27-42b8-9212-e7fe23fdfb83",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "6e4dc0cd-ec31-4406-8762-dcd962b8e664",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "332f0a6f-bed8-4eac-a888-0de3e8aee6d5",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "97db7a13-9444-4533-8d7b-468c0205d290",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "cfea7244-5f34-47a3-aa5f-c83e6ab6686d",
+            "latches": [
+                "e6d939eb-314e-4226-99ab-f02c8510e7fa"
+            ]
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "dca232f6-b371-4847-abf6-30f65afa9fff",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "4ec37ca5-14a5-4812-93a1-149df3baed37",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "4b9310fc-c196-44ee-8faf-eb44d3a8d2d3",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "25a00295-5aaa-4315-82e3-a1f474767802",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "6d9c1301-fa3b-4de5-8c90-4b7fcf01e76f",
+            "latches": []
+        },
+        {
+            "id": "action",
+            "instance": "04e90663-8cc4-433c-9554-d0f56f47f2fb",
+            "properties": [
+                [
+                    "name",
+                    "Appends wrapped recovery metadata to encrypted files"
+                ],
+                [
+                    "ttp",
+                    [
+                        [
+                            "tactic",
+                            null
+                        ],
+                        [
+                            "technique",
+                            null
+                        ]
+                    ]
+                ],
+                [
+                    "description",
+                    "The analyzed BAVACAI Windows sample appends wrapped recovery-related metadata to encrypted files. This metadata structure is relevant to defensive key-lifecycle and partial-recovery research. The behavior is confirmed only for the analyzed BAVACAI sample and must not be treated as direct evidence of BARADAI behavior."
+                ],
+                [
+                    "confidence",
+                    "very-probable"
+                ],
+                [
+                    "execution_start",
+                    null
+                ],
+                [
+                    "execution_end",
+                    null
+                ]
+            ],
+            "anchors": {
+                "0": "3de16279-3606-4ca3-9626-3458cd0b77bc",
+                "30": "b5980a34-c3ce-47ce-93f7-ba71eafc337f",
+                "60": "2d4bd49d-ccb7-4359-8db1-1119181fd1fc",
+                "90": "2bd5fbe4-4cf0-4b0d-a79d-d197cb65361c",
+                "120": "f7f57b7f-f108-4ed9-9e59-154313fee852",
+                "150": "e6c493e8-8872-4f91-852a-64b855aeab5d",
+                "180": "14072d1a-a902-4dd9-a657-abaa3df22c06",
+                "210": "62cacd91-3657-42ff-8ecd-9d63a9d3fa06",
+                "240": "c276a22f-facb-4435-b2d9-71cce64424d4",
+                "270": "c9709318-f2b0-49d5-b798-cd8d364f229f",
+                "300": "b0a17183-0c20-4309-bcf4-a637f5801487",
+                "330": "8b8d032a-7972-4008-a514-3268cd7ab9cd"
+            }
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "3de16279-3606-4ca3-9626-3458cd0b77bc",
+            "latches": [
+                "1a3d4ea9-c2b7-42ea-af2b-9706fd9357ba"
+            ]
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "b5980a34-c3ce-47ce-93f7-ba71eafc337f",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "2d4bd49d-ccb7-4359-8db1-1119181fd1fc",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "2bd5fbe4-4cf0-4b0d-a79d-d197cb65361c",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "f7f57b7f-f108-4ed9-9e59-154313fee852",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "e6c493e8-8872-4f91-852a-64b855aeab5d",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "14072d1a-a902-4dd9-a657-abaa3df22c06",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "62cacd91-3657-42ff-8ecd-9d63a9d3fa06",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "c276a22f-facb-4435-b2d9-71cce64424d4",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "c9709318-f2b0-49d5-b798-cd8d364f229f",
+            "latches": [
+                "b7b297ed-9489-4414-8243-f0f6edfdcdbb"
+            ]
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "b0a17183-0c20-4309-bcf4-a637f5801487",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "8b8d032a-7972-4008-a514-3268cd7ab9cd",
+            "latches": []
+        },
+        {
+            "id": "action",
+            "instance": "1fafb9ea-5769-43dd-b00e-69864f55c15b",
+            "properties": [
+                [
+                    "name",
+                    "Drops the WHATS_HAPPEND.txt ransom note"
+                ],
+                [
+                    "ttp",
+                    [
+                        [
+                            "tactic",
+                            null
+                        ],
+                        [
+                            "technique",
+                            null
+                        ]
+                    ]
+                ],
+                [
+                    "description",
+                    "The analyzed BAVACAI Windows sample creates a ransom note named WHATS_HAPPEND.txt. This action is confirmed only for the analyzed BAVACAI sample and is included as sibling-variant context. It must not be confused with BARADAI, which is publicly documented with a different ransom-note filename."
+                ],
+                [
+                    "confidence",
+                    "very-probable"
+                ],
+                [
+                    "execution_start",
+                    null
+                ],
+                [
+                    "execution_end",
+                    null
+                ]
+            ],
+            "anchors": {
+                "0": "24fab8e5-6098-4817-b2e2-732ef0d1ce4f",
+                "30": "3d0b3c67-c695-4d79-907e-c8b3c9cca456",
+                "60": "29a541d9-8e93-46db-91fb-6105e307f992",
+                "90": "6a2cc47c-049d-48ac-9194-23cd3210dff5",
+                "120": "2798b743-8fd8-49a4-b5d9-a4cf7c24f163",
+                "150": "202e560d-4e4b-44e5-8ed2-0be549ab5f6b",
+                "180": "780f9343-bb30-439a-87de-8aa945271d5c",
+                "210": "331ac08a-77b9-4b7d-abaa-6e8ffd0e2cb0",
+                "240": "cfc75355-24cb-4b9a-a19b-0a18e4c39c51",
+                "270": "7fb27bd7-6af5-4569-b334-fba5821fdea7",
+                "300": "4a8672fc-16c1-45cf-b815-511b1ab6760e",
+                "330": "befe396f-0a81-4c15-88ad-3c4f78b7f083"
+            }
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "24fab8e5-6098-4817-b2e2-732ef0d1ce4f",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "3d0b3c67-c695-4d79-907e-c8b3c9cca456",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "29a541d9-8e93-46db-91fb-6105e307f992",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "6a2cc47c-049d-48ac-9194-23cd3210dff5",
+            "latches": [
+                "9146110f-aa47-4fb4-ba86-0c1b52fa6f4d"
+            ]
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "2798b743-8fd8-49a4-b5d9-a4cf7c24f163",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "202e560d-4e4b-44e5-8ed2-0be549ab5f6b",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "780f9343-bb30-439a-87de-8aa945271d5c",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "331ac08a-77b9-4b7d-abaa-6e8ffd0e2cb0",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "cfc75355-24cb-4b9a-a19b-0a18e4c39c51",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "7fb27bd7-6af5-4569-b334-fba5821fdea7",
+            "latches": []
+        },
+        {
+            "id": "vertical_anchor",
+            "instance": "4a8672fc-16c1-45cf-b815-511b1ab6760e",
+            "latches": []
+        },
+        {
+            "id": "horizontal_anchor",
+            "instance": "befe396f-0a81-4c15-88ad-3c4f78b7f083",
+            "latches": []
+        }
+    ],
+    "layout": {
+        "42a69e61-2ecb-4e29-8ca5-decce91e4ce6": [
+            -905,
+            -695
+        ],
+        "241ad8c4-1ba5-4210-9b02-48bb14e1d9bb": [
+            -375,
+            -745
+        ],
+        "d0a65ee5-0df5-478b-aee1-3eff801268bc": [
+            135,
+            -705
+        ],
+        "71bde1e6-9f11-4991-b7dd-2a202bc0a9db": [
+            610,
+            -690
+        ],
+        "35b1919a-1a4c-4243-bc52-b019753de917": [
+            1265,
+            -735
+        ],
+        "47e94d56-168c-4c71-be42-55b2219b5d44": [
+            1345,
+            -15
+        ],
+        "87851314-8f87-4691-87cb-505928279790": [
+            710,
+            5
+        ],
+        "bb5a732a-d1b6-4f04-ae60-a64537e0a860": [
+            215,
+            -5
+        ],
+        "31612470-d6c2-41ea-ba63-ac24505adb28": [
+            -250,
+            10
+        ],
+        "04e90663-8cc4-433c-9554-d0f56f47f2fb": [
+            -675,
+            -35
+        ],
+        "1fafb9ea-5769-43dd-b00e-69864f55c15b": [
+            -685,
+            385
+        ],
+        "01e3d309-bbb5-4349-a446-600915b97217": [
+            365,
+            -762
+        ],
+        "efde33db-08cc-4904-8486-1ceb7c7a8745": [
+            -475,
+            -12
+        ],
+        "5ef07513-f85e-41dd-ae7f-a513c2e33457": [
+            1305,
+            -475
+        ]
+    },
+    "camera": {
+        "x": 611,
+        "y": -1428,
+        "k": 0.18236808079842293
+    }
+}
